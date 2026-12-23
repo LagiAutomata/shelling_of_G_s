@@ -52,7 +52,9 @@ button.main{background:var(--ink);color:var(--bg);border-color:var(--ink);min-wi
   font-size:14px;line-height:1.4;border-radius:8px;background:var(--ink);color:var(--panel);
   box-shadow:0 3px 12px #0002;visibility:hidden;pointer-events:none}
 .tip::after{content:"";position:absolute;right:30px;top:100%;border:7px solid transparent;border-top-color:var(--ink)}
-#greedy:is(:hover,:focus-visible) + .tip{visibility:visible}
+#explicitTip::after{right:100px}
+.orders button:hover + .tip,
+.orders:not(:has(button:hover)) button:focus-visible + .tip{visibility:visible}
 .settings{flex-basis:100%}
 #speed{margin:0}
 #spv{font-size:13px;width:5ch;flex:none}
@@ -75,6 +77,7 @@ button.main{background:var(--ink);color:var(--bg);border-color:var(--ink);min-wi
   .orders button{min-width:68px;padding-inline:7px}
   .tip{left:0;right:auto}
   .tip::after{left:96px;right:auto}
+  #explicitTip::after{left:27px;right:auto}
   .playback{gap:4px}
   .playback .main{min-width:72px}
   .settings .grp:first-child{width:100%}
@@ -89,6 +92,7 @@ button.main{background:var(--ink);color:var(--bg);border-color:var(--ink);min-wi
   .settings .grp{gap:4px}
   #graph{font-size:15px}
   .tip::after{left:84px}
+  #explicitTip::after{left:23px}
 }
 input[type=range]{accent-color:var(--acc);width:120px;min-height:44px}
 .scale{position:relative;margin:6px 0 4px;height:44px;cursor:pointer;touch-action:none}
@@ -148,7 +152,8 @@ sup{font-size:.62em;line-height:0}
       <div class="grp"><label for="s">s =</label>
         <select id="s"></select></div>
       <div class="orders" id="orders" role="group" aria-label="Shelling order">
-        <button id="explicit" aria-pressed="true" aria-label="Explicit shelling order">Explicit</button>
+        <button id="explicit" aria-pressed="true" aria-label="Explicit shelling order" aria-describedby="explicitTip">Explicit</button>
+        <span class="tip" id="explicitTip" role="tooltip">This is the shelling order 𝒮<sub>s</sub> described in Theorem&nbsp;4.7 of the paper.</span>
         <button id="greedy" aria-pressed="false" aria-label="Greedy shelling order" aria-describedby="greedyTip">Greedy</button>
         <span class="tip" id="greedyTip" role="tooltip">This order is conjectured to be a shelling of Ind(Gₛ) for every s ≥ 3 (Conjecture 4.3).</span>
       </div>
