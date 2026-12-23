@@ -1,0 +1,507 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shelling of Ind(G_s)</title>
+<meta name="description" content="Step through the explicit and greedy orders for Ind(G_s) and the contextual lexicographic shelling of Ind(K₄ □ Pₛ). View facets, restriction faces, ridge witnesses and the running h-vector.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#e9eaec,#141517);--panel:light-dark(#f6f6f7,#1d1f22);--ink:light-dark(#111214,#eceef1);--mute:light-dark(#6b6f76,#9aa0a8);
+--edge:light-dark(#b9bcc2,#3a3d43);--line:light-dark(#d3d5d9,#2b2e33);--acc:#ff4f00;
+--c0:light-dark(#1f5fd6,#5b93ff);--c1:light-dark(#1e9e4a,#3fd06f);--c2:light-dark(#e0a800,#ffd43b);--c3:light-dark(#d62828,#ff5a5a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Geist,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(20px,3vw,40px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));max-width:1240px;margin:0 auto}
+h1{font-weight:500;font-size:clamp(28px,4vw,40px);line-height:1.05;margin:0 0 6px;letter-spacing:-.01em}
+.sub{color:var(--mute);margin:0 0 18px;max-width:70ch}
+.intro{max-width:72ch;margin:0 0 20px}
+.intro p{margin:0 0 10px}
+.intro .how{color:var(--mute);font-size:15px}
+.refs{margin-top:32px;max-width:80ch;font-size:14px;color:var(--mute)}
+.refs h2{font-size:16px;font-weight:600;color:var(--ink);margin:0 0 6px}
+.refs ol{margin:0;padding-left:1.4em}
+.refs li{margin-bottom:4px}
+.refs a{color:inherit;overflow-wrap:anywhere}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px;container-type:inline-size}
+button,select,input[type=number]{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 14px;cursor:pointer}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+button.main{background:var(--ink);color:var(--bg);border-color:var(--ink);min-width:96px}
+.grp{display:flex;gap:6px;align-items:center}
+.grp label{color:var(--mute);font-size:14px;white-space:nowrap}
+[hidden]{display:none!important}
+.bar :is(select,button){padding-inline:9px;font-size:15px}
+.bar select{padding-inline:8px}
+.choices,.playback,.settings,.orders{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.choices,.playback{flex:none;max-width:100%}
+.playback{gap:6px}
+.playback button{min-width:42px}
+.playback .main{min-width:80px}
+.orders{gap:0;position:relative;flex-wrap:nowrap}
+.orders button{min-width:72px}
+.orders button:first-child{border-radius:8px 0 0 8px}
+.orders button:last-of-type{border-radius:0 8px 8px 0;margin-left:-1px}
+.orders button:focus-visible{z-index:1}
+.orders button[aria-pressed=true]{box-shadow:inset 0 -3px var(--acc);font-weight:500}
+.orders button:disabled{color:var(--mute);cursor:not-allowed}
+.tip{position:absolute;bottom:calc(100% + 9px);right:0;z-index:2;width:min(266px,90vw);padding:10px 13px;
+  font-size:14px;line-height:1.4;border-radius:8px;background:var(--ink);color:var(--panel);
+  box-shadow:0 3px 12px #0002;visibility:hidden;pointer-events:none}
+.tip::after{content:"";position:absolute;right:30px;top:100%;border:7px solid transparent;border-top-color:var(--ink)}
+#greedy:is(:hover,:focus-visible) + .tip{visibility:visible}
+.settings{flex-basis:100%}
+#speed{margin:0}
+#spv{font-size:13px;width:5ch;flex:none}
+#graph{font-size:16px}
+@container (min-width:1070px){
+  .bar select{padding-inline:5px}
+  .settings{flex:1 1 0;flex-wrap:nowrap;gap:8px}
+  .settings .grp:first-child{flex:1;max-width:230px}
+  .settings .grp:not(:first-child){flex:none}
+  #speed{flex:1;width:auto;max-width:120px}
+}
+@container (max-width:640px){
+  .choices{width:100%}
+  .settings{gap:8px 12px}
+  .tip{width:240px}
+}
+@container (max-width:435px){
+  .bar .choices{display:contents}
+  .choices .grp{flex:1;min-width:calc(100% - 110px)}
+  .orders button{min-width:68px;padding-inline:7px}
+  .tip{left:0;right:auto}
+  .tip::after{left:96px;right:auto}
+  .playback{gap:4px}
+  .playback .main{min-width:72px}
+  .settings .grp:first-child{width:100%}
+  #speed{flex:1;max-width:200px}
+}
+@container (max-width:320px){
+  .bar select,.orders button,.playback button{padding-inline:4px;font-size:14px}
+  .orders button{min-width:60px}
+  .playback button{min-width:36px}
+  .playback .main{min-width:60px}
+  .settings{column-gap:8px}
+  .settings .grp{gap:4px}
+  #graph{font-size:15px}
+  .tip::after{left:84px}
+}
+input[type=range]{accent-color:var(--acc);width:120px;min-height:44px}
+.scale{position:relative;margin:6px 0 4px;height:44px;cursor:pointer;touch-action:none}
+.segs{position:absolute;inset:12px 0 12px 0;display:flex;gap:2px}
+.segs div{background:var(--panel);border:1px solid var(--line);border-radius:3px;font:12px Geist Mono,monospace;color:var(--mute);display:flex;align-items:center;padding-left:6px;overflow:hidden;white-space:nowrap}
+.fill{position:absolute;left:0;top:12px;bottom:12px;background:color-mix(in srgb,var(--acc) 18%,transparent);border-radius:3px;pointer-events:none}
+.ptr{position:absolute;top:2px;bottom:2px;width:2px;background:var(--acc);pointer-events:none}
+.ticks{display:flex;justify-content:space-between;font:12px Geist Mono,monospace;color:var(--mute);margin-bottom:16px}
+.main-grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:820px){.main-grid{grid-template-columns:minmax(0,1fr)}}
+.fig{background:var(--panel);border-radius:12px;padding:8px;overflow-x:auto}
+svg{display:block;width:100%}
+.cap{font-size:13px;color:var(--mute);margin:8px 4px 0}
+.side{display:grid;gap:14px}
+.card{background:var(--panel);border-radius:12px;padding:14px 16px}
+.k{font-size:13px;color:var(--mute);margin:0 0 4px}
+.word{font:500 clamp(30px,4.5vw,44px)/1.1 Geist Mono,monospace;letter-spacing:.04em;overflow-wrap:anywhere}
+.big{font:500 22px/1.2 Geist Mono,monospace}
+.mono{font-family:Geist Mono,monospace;font-size:14px;overflow-wrap:anywhere}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.list{display:grid;gap:2px;font:14px Geist Mono,monospace}
+.list button{min-height:32px;text-align:left;display:flex;justify-content:space-between;border:0;background:none;padding:2px 8px;border-radius:6px}
+.list button.on{background:var(--bg);font-weight:600}
+.list span{color:var(--mute)}
+.h{display:grid;gap:4px}
+.h div{display:grid;grid-template-columns:3.2em minmax(0,1fr) 4em;gap:8px;align-items:center;font:13px Geist Mono,monospace}
+.h i{display:block;height:12px;background:var(--ink);border-radius:2px;min-width:1px}
+.h b{font-weight:500;text-align:right}
+sup{font-size:.62em;line-height:0}
+.tag{display:inline-block;font:13px Geist Mono,monospace;padding:2px 8px;border-radius:99px;background:var(--bg)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+</head>
+<body>
+<div class="band">
+  <h1>Shelling of Ind(<span id="graphName"><i>G</i><sub>s</sub></span>)</h1>
+  <div class="intro">
+    <div id="gsIntro">
+      <p>The circulant graph <i>G</i><sub>s</sub> = <i>C</i><sub>4s</sub>(1, s, 2s) has vertices 0, 1, …, 4s−1, with <i>u</i> and <i>v</i> adjacent when <i>u</i> − <i>v</i> ≡ ±1, ±s or 2s (mod 4s). Its independence complex Ind(<i>G</i><sub>s</sub>) has the independent sets of <i>G</i><sub>s</sub> as its faces. Every vertex decomposable complex is shellable, but independence complexes that are shellable without being vertex decomposable are rare. Earl, Vander Meulen and Van Tuyl found that Ind(<i>G</i><sub>4</sub>) = Ind(<i>C</i><sub>16</sub>(1, 4, 8)) is one, and in 2017 Vander Meulen and Van Tuyl conjectured that the same holds for every s ≥ 4.</p>
+      <p>In the forthcoming paper <em>An infinite family of shellable independence complexes that are not vertex decomposable</em>, Lim, Potts-Rubin and Van Tuyl prove the conjecture. They give an explicit shelling order 𝒮<sub>s</sub> of Ind(<i>G</i><sub>s</sub>) for every s ≥ 1, show that no vertex is a shedding vertex once s ≥ 4, and deduce that the number of connected graphs on n vertices whose independence complexes are shellable but not vertex decomposable grows faster than any polynomial in n.</p>
+      <p class="how">Choose a graph, a value of <i>s</i> and an order. Step through the facets or press Play. For <i>s</i> ≥ 3, Greedy picks the first facet in the tie-breaker order that preserves the shelling condition (Conjecture&nbsp;4.3).</p>
+    </div>
+    <div id="productIntro" hidden>
+      <p>The Cartesian product <i>K</i><sub>4</sub> □ <i>P</i><sub>s</sub> has one copy of <i>K</i><sub>4</sub> in each of its <i>s</i> rows. Vertical edges join matching columns in consecutive rows. Each facet chooses one vertex per row, so its word has different letters in consecutive positions. There is no extra condition on the first and last letters.</p>
+      <p>Proposition 4.1 of Lim, Potts-Rubin and Van Tuyl gives the contextual lexicographic shelling ≺<sub>c,0</sub>. Start with previous color 0. After 0 or 1, rank the colors in the order 2, 3, 0, 1. After 2 or 3, use 0, 1, 2, 3. Record the ranks starting at zero and compare the resulting sequences <i>D</i>(<i>w</i>; 0) lexicographically.</p>
+      <p class="how">Choose <i>s</i>, then step through the facets or press Play. The scale groups words by first letter.</p>
+    </div>
+  </div>
+
+  <div class="bar">
+    <div class="choices">
+      <select id="graph" aria-label="Graph">
+        <option value="gs">Gₛ</option>
+        <option value="product">K₄ □ Pₛ</option>
+      </select>
+      <div class="grp"><label for="s">s =</label>
+        <select id="s"></select></div>
+      <div class="orders" id="orders" role="group" aria-label="Shelling order">
+        <button id="explicit" aria-pressed="true" aria-label="Explicit shelling order">Explicit</button>
+        <button id="greedy" aria-pressed="false" aria-label="Greedy shelling order" aria-describedby="greedyTip">Greedy</button>
+        <span class="tip" id="greedyTip" role="tooltip">This order is conjectured to be a shelling of Ind(Gₛ) for every s ≥ 3 (Conjecture 4.3).</span>
+      </div>
+    </div>
+    <div class="playback">
+      <button id="back" aria-label="Previous facet">◀</button>
+      <button id="play" class="main">Play</button>
+      <button id="fwd" aria-label="Next facet">▶</button>
+    </div>
+    <div class="settings">
+      <div class="grp"><label for="speed">Speed</label><input id="speed" type="range" min="0" max="100" value="40"><span id="spv" class="mono"></span></div>
+      <div class="grp"><label for="snd">Sound</label>
+        <select id="snd"><option value="arp">Arpeggio</option><option value="chord">Chord</option><option value="off">Off</option></select></div>
+      <div class="grp" id="layoutGroup"><label for="lay">Layout</label>
+        <select id="lay"><option value="grid">Grid</option><option value="circ">Circulant</option></select></div>
+    </div>
+  </div>
+
+  <div class="scale" id="scale" role="slider" tabindex="0" aria-label="Position in the shelling" aria-valuemin="1">
+    <div class="segs" id="segs"></div><div class="fill" id="fill"></div><div class="ptr" id="ptr"></div>
+  </div>
+  <div class="ticks"><span>1</span><span id="pos"></span><span id="tot"></span></div>
+
+  <div class="main-grid">
+    <div>
+      <div class="fig"><svg id="g" role="img" aria-label="The graph G_s drawn in grid form with the current facet highlighted"></svg></div>
+      <p class="cap" id="cap"></p>
+    </div>
+    <div class="side">
+      <div class="card">
+        <p class="k">Facet <span id="tix"></span></p>
+        <div class="word" id="word"></div>
+        <div class="row2" style="margin-top:10px">
+          <div><p class="k" id="blockLabel">Block</p><div class="big" id="blk"></div></div>
+          <div><p class="k">New faces this step</p><div class="big" id="nf"></div></div>
+        </div>
+        <p class="k" style="margin-top:10px" id="keyLabel">Ordered by</p><div class="mono" id="key"></div>
+        <p class="k" style="margin-top:10px">Restriction face</p><div class="mono" id="rf"></div>
+      </div>
+      <div class="card">
+        <p class="k">Restriction-face sizes so far (the h-vector when the run ends)</p>
+        <div class="h" id="h"></div>
+      </div>
+      <div class="card">
+        <p class="k">Around this facet</p>
+        <div class="list" id="list"></div>
+      </div>
+    </div>
+  </div>
+  <section class="refs">
+    <h2>References</h2>
+    <ol>
+      <li>J. Earl, K. N. Vander Meulen and A. Van Tuyl, Independence complexes of well-covered circulant graphs, <em>Experimental Mathematics</em> 25 (2016), no. 4, 441–451. <a href="https://doi.org/10.1080/10586458.2015.1091753">doi:10.1080/10586458.2015.1091753</a></li>
+      <li>K. N. Vander Meulen and A. Van Tuyl, Shellability, vertex decomposability, and lexicographical products of graphs, <em>Contributions to Discrete Mathematics</em> 12 (2017), no. 2. <a href="https://cdm.ucalgary.ca/article/view/62777">cdm.ucalgary.ca/article/view/62777</a></li>
+      <li>J. Lim, H. Potts-Rubin and A. Van Tuyl, An infinite family of shellable independence complexes that are not vertex decomposable, forthcoming.</li>
+    </ol>
+  </section>
+</div>
+
+<script>
+{
+const LOW=[true,true,false,false];
+const rank=(p,c)=>(LOW[p]?[2,3,0,1]:[0,1,2,3]).indexOf(c);
+const D=(w,q)=>{const o=[];let p=q;for(const c of w){o.push(rank(p,c));p=c}return o};
+const rho=[[1,3,2,0],[2,0,1,3]];
+const LIFT={"2,2":[[0,3]],"3,1":[[1,2]],"0,1":[[1,2],[1,3],[0,3]],"1,2":[[0,3],[0,2],[1,2]],"0,2":[[0,3]],"1,1":[[1,2]]};
+const cmp=(a,b)=>{for(let i=0;i<Math.min(a.length,b.length);i++)if(a[i]!==b[i])return a[i]-b[i];return a.length-b.length};
+function facets(s,closed=true){const out=[],w=[];(function r(i){if(i===s){if(!closed||w[0]!==(w[s-1]+1)%4)out.push(w.slice());return}for(let c=0;c<4;c++){if(i>0&&c===w[i-1])continue;w[i]=c;r(i+1)}})(0);return out}
+function block(f){const a=f[0],b=f[1],c=f[2],z=f[f.length-1];
+  if(a>1||(a===0&&z===0)||(a===1&&z===3))return 0;
+  if((a===0&&b===1)||(a===1&&b===0))return 1;
+  const U0=a===0&&b===2&&!(c===1&&z===2),U1=a===1&&b===3&&!(c===0&&z===1),V0=a===0&&b===3&&z===1&&c!==0,V1=a===1&&b===2&&z===2&&c!==1;
+  return (U0||U1||V0||V1)?2:3}
+const keyOf=[
+  f=>[...D(f.slice(0,-1),0),(f[f.length-1]+1)%4],
+  f=>[...D(f.slice(2).reverse().map(x=>f[0]?3-x:x),3),f[0]],
+  f=>[...D(f.slice(1,-1).map(x=>rho[f[0]][x]),0),f[f.length-1]===(f[0]+1)%4?0:1]];
+const memo={};
+function S(s){
+  if(memo[s])return memo[s];
+  let out;
+  if(s===1)out=[[2],[3],[0],[1]].map(w=>({w,b:-1}));
+  else if(s===2)out=[[2,3],[2,0],[3,0],[3,1],[1,3],[0,1],[0,2],[1,2]].map(w=>({w,b:-1}));
+  else{
+    const F=facets(s),B=[[],[],[]];
+    for(const f of F){const b=block(f);if(b<3)B[b].push({w:f,b,key:keyOf[b](f)})}
+    out=[];for(let i=0;i<3;i++){B[i].sort((x,y)=>cmp(x.key,y.key));out.push(...B[i])}
+    for(const g of S(s-2))for(const p of (LIFT[g.w[0]+","+g.w[g.w.length-1]]||[]))out.push({w:[...p,...g.w],b:3,g:g.w});
+  }
+  return memo[s]=withRidges(out,s);
+}
+
+// Proposition 4.1 uses the entire word, including the last color.
+function contextualOrder(s){
+  const entries=facets(s,false).map(w=>({w,key:D(w,0)}));
+  entries.sort((x,y)=>cmp(x.key,y.key));
+  return withRidges(entries,s);
+}
+
+// The tie-breaker <_t in Section 4.1 is the block-zero key on ALL facets.
+function greedyOrder(s){
+  const entries=facets(s).map(w=>({w,key:keyOf[0](w)}));
+  entries.sort((x,y)=>cmp(x.key,y.key));
+  return withRidges(entries,s,true);
+}
+
+// For a candidate F, R consists of rows where an earlier facet differs
+// from F in just that row. A previous intersection has a ridge witness
+// iff that previous facet misses at least one vertex of R. Thus F is
+// available precisely when the face F|R has not appeared yet.
+function withRidges(entries,s,greedy=false){
+  const n=entries.length, result=[];
+  // Base 4 indexes words. Changing row k adds (new - old) * 4^k.
+  const wordId=w=>w.reduceRight((id,c)=>4*id+c,0);
+  const remaining=new Int32Array(4**s).fill(-1);
+  entries.forEach((x,i)=>{
+    x.R=[];x.wit=[];
+    remaining[wordId(x.w)]=i;
+    if(greedy)x.tie=i+1;
+  });
+
+  // A face has base-5 digits 0 (absent) or 1..4 (color + 1).
+  const seen=greedy?new Uint8Array(5**s):null;
+  const restriction=greedy?new Uint32Array(n):null;
+  const subsets=greedy?new Uint32Array(1<<s):null;
+  function markFaces(w){
+    seen[0]=1;
+    for(let k=0;k<s;k++){
+      const digit=(w[k]+1)*5**k, count=1<<k;
+      for(let u=0;u<count;u++){
+        const face=subsets[u]+digit;
+        subsets[count+u]=face;
+        seen[face]=1;
+      }
+    }
+  }
+
+  let next=0;
+  while(result.length<n){
+    // An unavailable word can become available only when its R grows.
+    // Each such change below moves the scan back to the earliest candidate.
+    // Previously selected words are also skipped since their own faces are marked.
+    if(greedy)while(next<n && seen[restriction[next]])next++;
+    if(next===n)throw new Error("Greedy order stopped before visiting all facets.");
+    const x=entries[next++], id=wordId(x.w);
+    remaining[id]=-1;
+    x.R.sort((a,b)=>a-b);
+    result.push(x);
+    if(greedy)markFaces(x.w);
+    for(let k=0;k<s;k++)for(let c=0;c<4;c++){
+      if(c===x.w[k])continue;
+      const j=remaining[id+(c-x.w[k])*4**k];
+      if(j<0)continue;
+      const y=entries[j];
+      y.wit.push([k,x.w[k]]);
+      if(y.R.includes(k))continue;
+      y.R.push(k);
+      if(greedy){
+        restriction[j]+=(c+1)*5**k;
+        next=Math.min(next,j);
+      }
+    }
+  }
+  return result;
+}
+
+const $=id=>document.getElementById(id);
+const sel=$("s"),svg=$("g");
+let s=4,t=11,order,playing=false,acc=0,last=0,hcum=[];
+let product=false,gsOrder="explicit",gsLayout="grid";
+const isGreedy=()=>!product && gsOrder==="greedy";
+try{
+  const v=JSON.parse(localStorage.getItem("shv")||"{}");
+  if(Number.isInteger(v.s)&&v.s>=1&&v.s<=9){
+    s=v.s;t=Math.max(0,v.t|0);
+    product=v.graph==="product";
+    if(v.gsOrder==="greedy")gsOrder="greedy";
+  }
+  if(v.lay==="circ")gsLayout="circ";
+}catch(e){}
+
+function prefixH(){hcum=[];const h=new Array(s+1).fill(0);for(const x of order){h[x.R.length]++;hcum.push(h.slice())}}
+function configure(restore=false){
+  stop();
+  if(!product && s<3)gsOrder="explicit";
+  const greedy=isGreedy();
+  $("graph").value=product?"product":"gs";
+  $("graphName").innerHTML=product?"<i>K</i><sub>4</sub> □ <i>P</i><sub>s</sub>":"<i>G</i><sub>s</sub>";
+  document.title=product?"Shelling of Ind(K₄ □ Pₛ)":greedy?"Greedy order of Ind(G_s)":"Shelling of Ind(G_s)";
+  $("gsIntro").hidden=product;
+  $("productIntro").hidden=!product;
+  $("orders").hidden=product;
+  $("explicit").setAttribute("aria-pressed",!greedy);
+  $("greedy").setAttribute("aria-pressed",greedy);
+  $("greedy").disabled=s<3;
+  $("layoutGroup").hidden=product;
+  $("lay").disabled=product;
+  $("lay").value=product?"grid":gsLayout;
+  $("blockLabel").textContent=product?"First letter":greedy?"Tie-breaker rank":"Block";
+  $("keyLabel").textContent=product?"Contextual lexicographic order":greedy?"Tie-breaker key":"Ordered by";
+  if(sel.dataset.graph!==$("graph").value){
+    sel.replaceChildren();
+    for(let i=1;i<=9;i++){
+      const count=product?4*3**(i-1):3**i-(-1)**i;
+      sel.add(new Option(`${i}  (${count} facets)`,i));
+    }
+    sel.dataset.graph=$("graph").value;
+  }
+  sel.value=s;
+  order=product?contextualOrder(s):greedy?greedyOrder(s):S(s);
+  t=restore?Math.min(t,order.length-1):0;
+  prefixH();segs();draw();
+}
+
+const CAP={
+  product:"Each row Rᵢ is a K₄. Vertical edges join equal letters in consecutive rows. A solid ring marks a vertex of the restriction face. A dashed ring marks a replacement that gives an earlier facet.",
+  grid:"Each row Rᵢ is a K₄; column a holds the vertices with letter a. Solid ring: restriction face. Dashed ring: a letter that gives an earlier facet when swapped in at that row. Dashed outer curves: the twist edges (s−1, a) — (0, a+1).",
+  circ:"G_s as the circulant C₄ₛ(1, s, 2s): vertex v sits at angle 2πv/4s. Letter a is the quarter of the circle from as to as+s−1, and row Rᵢ is the square i, i+s, i+2s, i+3s. Rim edges: ±1 (the twist is just the step from (a+1)s−1 to (a+1)s). Chords: ±s. Diameters: 2s. Solid ring: restriction face. Dashed ring: a letter that gives an earlier facet when swapped in."};
+function nodeSVG(i,a,x,y,r,fs){
+  return `<circle id="w${i}_${a}" cx="${x}" cy="${y}" r="${r+5}" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-dasharray="3 3" opacity="0"/>`+
+    `<circle id="r${i}_${a}" cx="${x}" cy="${y}" r="${r+7}" fill="none" stroke="var(--ink)" stroke-width="2.4" opacity="0"/>`+
+    `<circle id="n${i}_${a}" cx="${x}" cy="${y}" r="${r}" fill="var(--panel)" stroke="var(--ink)" stroke-width="1.3"/>`+
+    `<text id="t${i}_${a}" x="${x}" y="${y+fs*.36}" text-anchor="middle" font-size="${fs}" font-family="Geist Mono,monospace" fill="var(--ink)" pointer-events="none">${i+a*s}</text>`}
+function drawCirc(){
+  const W=Math.max(svg.clientWidth,320),size=Math.min(W,640),n=4*s;
+  const R=size/2-46,cx=W/2,cy=size/2+4,H=size+8;
+  svg.setAttribute("viewBox",`0 0 ${W} ${H}`);svg.setAttribute("height",H);
+  const ang=v=>-Math.PI/2+2*Math.PI*v/n, P=(v,rr=R)=>[cx+rr*Math.cos(ang(v)),cy+rr*Math.sin(ang(v))];
+  const nr=Math.max(7,Math.min(13,Math.PI*R/n*.72)),fs=nr>=11?11:nr>=9?9:7;
+  let h="";
+  // letter quarters as coloured arcs just outside the circle
+  for(let a=0;a<4;a++){const r2=R+nr+10,v0=a*s-.42,v1=a*s+s-1+.42,[x0,y0]=P(v0,r2),[x1,y1]=P(v1,r2),large=(v1-v0)/n>.5?1:0;
+    h+=`<path d="M${x0} ${y0} A${r2} ${r2} 0 ${large} 1 ${x1} ${y1}" stroke="var(--c${a})" stroke-width="4" fill="none" stroke-linecap="round"/>`;
+    const [lx,ly]=P(a*s+(s-1)/2,r2+16);h+=`<text x="${lx}" y="${ly+5}" text-anchor="middle" font-size="13" font-weight="600" font-family="Geist Mono,monospace" fill="var(--c${a})">${a}</text>`}
+  const ln=(u,v,st)=>{const [x1,y1]=P(u),[x2,y2]=P(v);return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" ${st}/>`};
+  const seen=new Set(),add=(u,v,st)=>{const k=Math.min(u,v)+","+Math.max(u,v);if(u===v||seen.has(k))return;seen.add(k);h+=ln(u,v,st)};
+  for(let v=0;v<n;v++)add(v,(v+2*s)%n,'stroke="var(--edge)" stroke-width="1" stroke-dasharray="2 3" fill="none"');
+  for(let v=0;v<n;v++)add(v,(v+s)%n,'stroke="var(--edge)" stroke-width="1.1" fill="none"');
+  for(let v=0;v<n;v++)add(v,(v+1)%n,'stroke="var(--mute)" stroke-width="1.6" fill="none"');
+  for(let i=0;i<s;i++)for(let a=0;a<4;a++){const [x,y]=P(i+a*s);h+=nodeSVG(i,a,x,y,nr,fs)}
+  svg.innerHTML=h;update()}
+function draw(){
+  const lay=product?"grid":$("lay").value;
+  $("cap").textContent=CAP[product?"product":lay];
+  svg.setAttribute("aria-label",product?"K₄ □ Pₛ in grid form with the current facet highlighted":lay==="circ"?"The graph G_s drawn as a circulant graph with the current facet highlighted":"The graph G_s drawn in grid form with the current facet highlighted");
+  if(lay==="circ")return drawCirc();
+  const W=Math.max(svg.clientWidth,320),left=52,right=product?24:40+4*12,top=product?64:96,gap=Math.min(76,Math.max(58,W/9));
+  const xs=[0,1,2,3].map(a=>left+(W-left-right)*(a+.5)/4),ys=[...Array(s).keys()].map(i=>top+i*gap);
+  const H=ys[s-1]+(product?34:66);svg.setAttribute("viewBox",`0 0 ${W} ${H}`);svg.setAttribute("height",H);
+  let h="";
+  const ln=(x1,y1,x2,y2,st)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" ${st}/>`;
+  const E='stroke="var(--edge)" stroke-width="1.3" fill="none"';
+  for(let i=0;i<s;i++){const y=ys[i];
+    for(let a=0;a<3;a++)h+=ln(xs[a],y,xs[a+1],y,E);
+    h+=`<path d="M${xs[0]} ${y} Q${xs[1]} ${y-22} ${xs[2]} ${y}" ${E}/><path d="M${xs[1]} ${y} Q${xs[2]} ${y-22} ${xs[3]} ${y}" ${E}/><path d="M${xs[0]} ${y} Q${(xs[0]+xs[3])/2} ${y-38} ${xs[3]} ${y}" ${E}/>`;
+    if(i<s-1)for(let a=0;a<4;a++)h+=ln(xs[a],y,xs[a],ys[i+1],E);
+    h+=`<text x="10" y="${y+5}" fill="var(--mute)" font-size="14" font-family="Geist Mono,monospace">R${i}</text>`}
+  if(!product&&s>1){for(let a=0;a<4;a++){const yb=ys[s-1]+20+9*a,xr=W-right+14+11*a,yt=ys[0]-30-8*a,b=(a+1)%4;
+    h+=`<path d="M${xs[a]} ${ys[s-1]} V${yb} H${xr} V${yt} H${xs[b]} V${ys[0]}" stroke="var(--edge)" stroke-width="1.2" stroke-dasharray="4 4" fill="none" stroke-linejoin="round"/>`}}
+  h+=`<text x="10" y="18" font-size="13" fill="var(--mute)">letter</text>`;for(let a=0;a<4;a++)h+=`<text x="${xs[a]}" y="18" text-anchor="middle" font-size="15" font-weight="600" font-family="Geist Mono,monospace" fill="var(--c${a})">${a}</text>`;
+  for(let i=0;i<s;i++)for(let a=0;a<4;a++)h+=nodeSVG(i,a,xs[a],ys[i],13,11);
+  svg.innerHTML=h;update()}
+
+const BN=[0,1,2,3].map(i=>`B<sup>(${i})</sup>`);
+function segs(){
+  if(product){
+    const size=order.length/4;
+    $("segs").innerHTML=[2,3,0,1].map(a=>`<div style="flex:1">${a}${s>1?"…":""} · ${size}</div>`).join("");
+  }else if(isGreedy()){
+    $("segs").innerHTML='<div style="flex:1">Greedy order · Conjecture 4.3</div>';
+  }else{
+    const counts=[0,0,0,0];for(const x of order)if(x.b>=0)counts[x.b]++;
+    $("segs").innerHTML=order[0].b<0?`<div style="flex:1">𝒮${s===1?"₁":"₂"} (base case)</div>`:counts.map((c,i)=>`<div style="flex:${c}">${BN[i]} · ${c}</div>`).join("");
+  }
+  $("tot").textContent=order.length;$("scale").setAttribute("aria-valuemax",order.length)}
+
+function update(){
+  const x=order[t],f=x.w;
+  for(let i=0;i<s;i++)for(let a=0;a<4;a++){
+    const on=f[i]===a,n=$(`n${i}_${a}`);if(!n)return;
+    n.setAttribute("fill",on?`var(--c${a})`:"var(--panel)");n.setAttribute("stroke",on?`var(--c${a})`:"var(--ink)");
+    $(`t${i}_${a}`).setAttribute("fill",on?(a===2?"#111":"#fff"):"var(--ink)");
+    $(`r${i}_${a}`).setAttribute("opacity",on&&x.R.includes(i)?1:0);
+    $(`w${i}_${a}`).setAttribute("opacity",0)}
+  for(const [k,c] of x.wit)$(`w${k}_${c}`).setAttribute("opacity",1);
+  $("word").innerHTML=f.map(c=>`<span style="color:var(--c${c})">${c}</span>`).join("");
+  $("tix").textContent=`${t+1} of ${order.length}`;
+  $("blk").innerHTML=product?f[0]:isGreedy()?x.tie:x.b<0?"base":BN[x.b];
+  $("nf").textContent=2**(s-x.R.length);
+  const key=product?`D(${f.join("")}; 0) = (${x.key.join(",")})`:
+    isGreedy()?`D(${f.slice(0,-1).join("")}; 0) = (${x.key.slice(0,-1).join(",")}), τ(${f[s-1]}) = ${x.key[s-1]}`:
+    x.b===3?`lift: ${x.w.slice(0,2).join("")} · g, with g = ${x.g.join("")} in 𝒮${sub(s-2)}`:x.b>=0?`K<sup>(${x.b})</sup> = (${x.key.slice(0,-1).join(",")}; ${x.key[x.key.length-1]})`:`the base order 𝒮${sub(s)}`;
+  $("key").innerHTML=key;
+  $("rf").textContent=x.R.length?`{${x.R.map(k=>`(${k},${f[k]})`).join(", ")}}, size ${x.R.length}`:"empty (first facet)";
+  const hc=hcum[t],mx=Math.max(...hc,1);
+  $("h").innerHTML=hc.map((v,k)=>`<div><span>h${sub(k)}</span><i style="width:${100*v/mx}%"></i><b>${v}</b></div>`).join("");
+  const lo=Math.max(0,Math.min(t-4,order.length-9)),hi=Math.min(order.length,lo+9);
+  $("list").innerHTML=order.slice(lo,hi).map((y,j)=>{
+    const note=product?"":isGreedy()?` · rank ${y.tie}`:` · ${y.b<0?"base":BN[y.b]}`;
+    return `<button data-i="${lo+j}" class="${lo+j===t?"on":""}">${y.w.join("")}<span>${lo+j+1}${note}</span></button>`;
+  }).join("");
+  const p=order.length>1?t/(order.length-1):0;
+  $("ptr").style.left=`calc(${p*100}% - 1px)`;$("fill").style.width=`${p*100}%`;
+  $("pos").textContent=t+1;$("scale").setAttribute("aria-valuenow",t+1);
+  try{localStorage.setItem("shv",JSON.stringify({s,t,lay:gsLayout,graph:$("graph").value,gsOrder}))}catch(e){}}
+const sub=n=>String(n).split("").map(d=>"₀₁₂₃₄₅₆₇₈₉"[d]).join("");
+
+// ---- sound: one pitch per letter; low letters low, high letters high; restriction face accented ----
+const PITCH=[261.63,293.66,392.00,440.00]; // C4 D4 | G4 A4
+let actx=null;
+function audio(){if(!actx){try{actx=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(actx&&actx.state==="suspended")actx.resume();return actx}
+function tone(ac,f,t0,len,vol){const o=ac.createOscillator(),g=ac.createGain();o.type="triangle";o.frequency.value=f;
+  g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(vol,t0+.008);g.gain.exponentialRampToValueAtTime(.0005,t0+len);
+  o.connect(g).connect(ac.destination);o.start(t0);o.stop(t0+len+.02)}
+function sound(x){const mode=$("snd").value;if(mode==="off")return;const ac=audio();if(!ac)return;
+  const dur=Math.min(1.2,1/rate()),now=ac.currentTime+.01,f=x.w;
+  const step=dur/f.length,arp=mode==="arp"&&step>=.045;
+  f.forEach((c,i)=>{const acc=x.R.includes(i),vol=(acc?.22:.07)/(arp?1:Math.sqrt(f.length));
+    tone(ac,PITCH[c],arp?now+i*step:now,arp?Math.max(step*1.6,.08):Math.max(dur*.9,.12),vol)})}
+
+function go(v,snd){t=Math.max(0,Math.min(order.length-1,v));update();if(snd)sound(order[t])}
+const rate=()=>{const v=+$("speed").value;return Math.round(1*Math.pow(200,v/100))};
+function showRate(){$("spv").textContent=`${rate()}/s`}
+function frame(ts){if(!playing)return;if(!last)last=ts;acc+=(ts-last)/1000*rate();last=ts;
+  if(acc>=1){const n=Math.floor(acc);acc-=n;if(t+n>=order.length-1){go(order.length-1,true);stop();return}go(t+n,true)}
+  requestAnimationFrame(frame)}
+function start(){audio();if(t>=order.length-1)go(0,true);playing=true;last=0;acc=0;$("play").textContent="Pause";requestAnimationFrame(frame)}
+function stop(){playing=false;$("play").textContent="Play"}
+
+$("graph").addEventListener("change",()=>{product=$("graph").value==="product";configure()});
+sel.addEventListener("change",()=>{s=+sel.value;configure()});
+for(const mode of ["explicit","greedy"]){
+  $(mode).addEventListener("click",()=>{
+    if(gsOrder!==mode){gsOrder=mode;configure()}
+  });
+}
+$("lay").addEventListener("change",()=>{if(!product)gsLayout=$("lay").value;draw()});
+$("play").addEventListener("click",()=>playing?stop():start());
+$("back").addEventListener("click",()=>{stop();go(t-1,true)});
+$("fwd").addEventListener("click",()=>{stop();go(t+1,true)});
+$("speed").addEventListener("input",showRate);
+$("list").addEventListener("click",e=>{const b=e.target.closest("button");if(b){stop();go(+b.dataset.i,true)}});
+const sc=$("scale");
+function seek(e){const r=sc.getBoundingClientRect();go(Math.round((e.clientX-r.left)/r.width*(order.length-1)))}
+sc.addEventListener("pointerdown",e=>{stop();sc.setPointerCapture(e.pointerId);seek(e)});
+sc.addEventListener("pointermove",e=>{if(sc.hasPointerCapture(e.pointerId))seek(e)});
+document.addEventListener("keydown",e=>{if(e.target.tagName==="SELECT"||e.target.tagName==="INPUT")return;
+  if(e.key==="ArrowRight"){stop();go(t+1,true);e.preventDefault()}else if(e.key==="ArrowLeft"){stop();go(t-1,true);e.preventDefault()}
+  else if(e.key===" "&&e.target.tagName!=="BUTTON"){playing?stop():start();e.preventDefault()}});
+const ro=new ResizeObserver(()=>draw());ro.observe(svg);
+showRate();configure(true);
+}
+</script>
+
+</body>
+</html>
