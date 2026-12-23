@@ -1,0 +1,325 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% This file contains proof       %%
+%% that were omitted for brevity. %%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{lemma}\label{recurrence}
+    We have that $\tr(T^{s-1}R)=P_s(x)-(-x)^s$, where $P_s(x)=(1+3x)P_{s-1}(x)+xP_{s-2}(x)$.
+\end{lemma}
+
+\begin{proof}
+    Identify $U$ with $\mathbb{C}^2$ with the standard basis.  Both $R$ and $T$ act on $U$ by multiplication by
+    \[
+    \begin{bmatrix}
+        1&4x\\1&3x
+    \end{bmatrix},
+    \]
+    the trace of which is $1+3x$.  The characteristic polynomial of $M$ is
+    \[
+    \det(\lambda I-M)=(\lambda-1)(\lambda-3x)-4x=\lambda^2-(1+3x)\lambda-x,
+    \]
+    and by the Cayley-Hamilton theorem,
+    \[
+    M^2=(1+3x)M-xI.
+    \]
+    Hence,
+    \[
+    M^s=(1+3x)M^{s-1}+xM^{s-2}.
+    \]
+    Set $P_s(x)=\tr(M^s)=\tr(T^{s-1}R\vert_U)$.  We have
+    \[
+    P_s(x)=(1+3x)P_{s-1}(x)+xP_{s-2}(x).  
+    \]
+
+    We now compute $\tr(T^{s-1}R) \vert_V)$.  Identify $V$ with the 3-dimensional subspace of $\mathbb{C}^4$ with basis
+    \[
+    \left\{\vec{v_1}=\begin{bmatrix}
+        1\\-1\\0\\0
+    \end{bmatrix},\vec{v_2}=\begin{bmatrix}
+        0\\1\\-1\\0
+    \end{bmatrix},\vec{v_3}=\begin{bmatrix}
+        0\\0\\1\\-1
+    \end{bmatrix}\right\}.
+    \]
+    One computes that $R\vert_V\vec{v}_1=x(\vec{v}_1+\vec{v}_2+\vec{v}_3)$, $R\vert_V(\vec{v}_2)=-x\vec{v}_1$, and $R\vert_V\vec{v}_3=-x\vec{v}_2$.  Thus, the matrix $R$ acts on $\vec{v}_1,\vec{v}_2,\vec{v}_3$ via the action of the matrix
+    \[
+    \begin{bmatrix}
+        x&-x&0\\x&0&-x\\x&0&0
+    \end{bmatrix},
+    \]
+    the trace of which is $x$.  The action of $T$ on $V$ is even simpler:
+    \begin{align*}
+T(0,b_1,b_2,b_3,b_4)^T&=(b_1x+b_2x+b_3x+b_4x,b_2x+b_3x+b_4x,\\
+&\qquad b_1x+b_3x+b_4x,b_1x+b_2x+b_4x,b_1x+b_2x+b_3x)^T\\
+&=(0,b_2x+b_3x+b_4x,b_1x+b_3x+b_4x,b_1x+b_2x+b_4x,b_1x+b_2x+b_3x)^T\\
+&=(0,-b_1x,-b_2x,-b_3x,-b_4x)^T.
+\end{align*}
+So, $T^{s-1}$ acts via multiplication by $(-x)^{s-1}$.
+
+It follows that $\tr(T^{s-1}R\vert_V)=(-x)^{s-1}x=(-1)^{s-1}x^s=-(-x)^s$.
+
+Thus, $\tr(T^{s-1}R)=P_s(x)-(-x)^s$, where $P_s(x)=(1+3x)P_{s-1}(x)+xP_{s-2}(x)$.  
+
+      \iffalse
+    We compute that
+    \begin{align*}
+R(0,b_1,b_2,b_3,b_4)^T&=(b_1x+b_2x+b_3x+b_4x,b_1x+b_3x+b_4x,b_1x+b_2x+b_4x,b_1x+b_2x+b_3x,b_2x+b_3x+b_4x)^T\\
+&=(0,b_1x+b_3x+b_4x,b_1x+b_2x+b_4x,b_1x+b_2x+b_3x,b_2x+b_3x+b_4x)^T\\
+&=(0,-b_2x,-b_3x,-b_4x,-b_1x)^T.
+\end{align*}
+That is, $R$ acts on $(b_1,b_2,b_3,b_4)$ via multiplcation by
+\[
+\begin{bmatrix}
+    0&-x&0&0\\
+    0&0&-x&0\\
+    0&0&0&-x\\
+    -x&0&0&0\\
+\end{bmatrix}
+\]
+\fi
+\end{proof}
+
+%%%%%%%%%%%%%%%
+
+\begin{lemma}\label{lem: ridge criterion}
+    An order of $\calF_s$ is a shelling if and only if for each facet $f=f_0\cdots f_{s-1}$ and its preceding facets $Q$, for every $u = u_0\cdots u_{s-1} \in Q$, there is an index $i \in E_Q(f)$ such that $f_i \neq u_i$.
+    In particular, it suffices to give a set $I_f \subseteq E_Q(f)$ such that the face $f|_{I_f}$ is not contained in any earlier facet.
+\end{lemma}
+
+\begin{proof}
+The ridge condition is equivalent to finding, for every earlier $u$,
+an earlier facet $f'$ differing from $f$ at one coordinate $i$
+where $u_i\ne f_i$.
+Indeed, such a facet satisfies
+$$
+u\cap f\subseteq f'\cap f=f\setminus\set{(i,f_i)}.
+$$
+If $f|_{I_f}$ is contained in no earlier facet, each earlier $u$
+differs from $f$ at some $i\in I_f\subseteq E_Q(f)$,
+so the same criterion applies.
+\end{proof}
+
+
+%%%%%%%%%%%%%%%
+
+\begin{lemma}\label{lem: B_s3 earlier-suffix}
+Put $m=s-2$.
+Let $g',g\in\calF_m$ satisfy $g'<_{\calS_m}g$,
+and let $f\in L(g)$.
+If $p'g'\in\calF_s$, where $p'$ is a two-letter word, then $p'g'<_{\calS_s}f.$
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem: B_s0123 partition F_s}, the facet $p'g'$ belongs to exactly one of the four blocks.
+If $p'g'$ belongs to $B_s^{(0)}$, $B_s^{(1)}$, or $B_s^{(2)}$,
+it is earlier than every facet of the recursive tail $B_s^{(3)}$ which $f$ belongs to.
+Otherwise, $p'g'\in B_s^{(3)}$.
+Deleting its first two letters $p'$ gives $g'$, so $p'g' \in L(g')$.
+Since $g'<_{\calS_m}g$, the entire list $L(g')$ is processed before $L(g)$.
+Thus $p'g'<_{\calS_s}f$.
+\end{proof}
+
+\begin{lemma}\label{lem: B_s3 endpoints 01 12 when 0 witness coord}
+Let $k\ge2$.
+Every facet $g\in\calF_k$ with
+$$
+(g_0,g_{k-1})=(0,1)
+\quad\text{or}\quad
+(g_0,g_{k-1})=(1,2)
+$$
+has an earlier facet $g'<_{\calS_k}g$ that differs from $g$ only at coordinate $0$.
+\end{lemma}
+
+\begin{proof}
+For $k=2$, the facet $31$ is earlier than $01$
+and differs from it only at coordinate $0$.
+Similarly, $02$ is earlier than $12$ and differs
+from it only at coordinate $0$.
+
+Now suppose $k\ge3$, and put
+$$
+c=g_0,\qquad z=g_{k-1}=c+1,
+\qquad v=z+1=c+2,\qquad h=5-v=3-c.
+$$
+Thus $\{v,h\}=\{2,3\}$.
+
+If $g_1\ne h$, replace $g_0=c$ by $h$.
+The new first color avoids $g_1$ and the closing
+forbidden color $z+1=v$.
+The resulting word $g'$ is therefore a valid facet.
+Since its first color is high, $g'\in B_k^{(0)}$,
+whereas $g\in H_k$.
+Thus $g'<_{\calS_k}g$.
+
+Suppose instead that $g_1=h$.
+
+If $g_2\ne c$, then $g$ belongs to $B_k^{(2)}$
+with first two colors $(c,3-c)$ and last color $c+1$.
+Replace its first color by $1-c$.
+The resulting word $g'$ is valid because its first
+color is low and its second color and closing
+forbidden color are high.
+Moreover,
+$$
+g'_1=3-c=(1-c)+2,
+\qquad
+g'_{k-1}=c+1=2-(1-c),
+\qquad
+g'_2=g_2\ne c.
+$$
+Thus $g'\in B_k^{(2)}$.
+The first-two-color families in this block occur in
+the order
+$$
+(0,2),\quad(1,3),\quad(0,3),\quad(1,2).
+$$
+If $c=0$, the change is from the family $(0,3)$
+to the earlier family $(1,3)$.
+If $c=1$, the change is from the family $(1,2)$
+to the earlier family $(0,2)$.
+Hence $g'<_{\calS_k}g$.
+
+It remains to consider $g_1=h$ and $g_2=c$.
+This cannot occur for $k=3$, since then
+$g_2=g_{k-1}=c+1$.
+Thus, $k\ge4$.
+
+Put
+$$
+q=g_2\cdots g_{k-1}.
+$$
+Its consecutive colors are distinct, and its endpoints
+are $(c,c+1)$, so that it satisfies the smaller closing
+condition. Thus, $q\in\calF_{k-2}$.
+Its lift list is
+$$
+L(q)=
+\bigl((1-c,v)q,\ (1-c,h)q,\ (c,h)q\bigr),
+$$
+where each parenthesized pair denotes a two-letter prefix.
+The last member is $g$.
+The preceding member differs from $g$ only at coordinate $0$,
+and is therefore the required earlier facet.
+\end{proof}
+
+%%%%%%%%%%%%%%%
+
+\subsection{Minimally \texorpdfstring{$k$}{k}-decomposable complexes}
+
+In 1980, Provan and Billera introduced \(k\)-decomposability for simplicial complexes \cite{Provan1980}. Let \(\Delta\) be a pure \(d\)-dimensional simplicial complex. A face \(F\) of \(\Delta\) is a \emph{shedding face} if \(\del_\Delta(F)\) is pure of dimension \(d\). The complex \(\Delta\) is \emph{\(k\)-decomposable} if it is a simplex or has a shedding face \(F\) with \(\dim F\le k\) such that both \(\del_\Delta(F)\) and \(\lk_\Delta(F)\) are \(k\)-decomposable.
+Since \(k\)-decomposability implies \((k+1)\)-decomposability, and a pure \(d\)-dimensional complex is \(d\)-decomposable if and only if it is shellable \cite[Theorem 2.8]{Provan1980}, we obtain the hierarchy
+$$
+\text{Vertex decomp.} \Longleftrightarrow \text{0-decomp.} \Longrightarrow \text{1-decomp.} \Longrightarrow \cdots \Longrightarrow \text{$d$-decomp.} \Longleftrightarrow \text{Shellable}.
+$$
+Showing that a pure simplicial complex is not $(k-1)$-decomposable but $k$-decomposable is not easy in general; in fact, we do not yet have a general technique to show that a simplicial complex is shellable but not vertex decomposable.
+For $\ind(G_s)$, the deletion of $0$ produced a non-Cohen-Macaulay complex which was detected immediately from the negative last entry of the $h$-vector.
+
+We define the following notion to refine the study of shellable but not vertex decomposable simplicial complexes.
+
+\begin{definition}
+    Let $\Delta$ be a $d$-dimensional simplicial complex, and let $1 \le k \le d$. 
+    We say $\Delta$ is \emph{minimally $k$-decomposable} if it is $k$-decomposable but not $(k-1)$-decomposable.
+\end{definition}
+
+To give an example of a minimally $k$-decomposable simplicial complex where $k$ is neither zero nor $d$, we define the following family.  For a positive integer $n \geq 5$, let $\Delta(n)$ be a simplicial complex consisting of the following facets:
+    \begin{itemize}
+        \item[1.] $\{1,2,3\}, \{2,3,4\}, \{3,4,5\}, \dots , \{n -2, n -1, n\}, \{1, n-1, n\}, \{1,2,n\}$;
+        \item[2.] $\{1,2,n+1\}, \{2,3,n+1\},\dots, \{n-1, n, n+1\}, \{1, n, n+1\}$. 
+    \end{itemize}  
+
+\begin{theorem}\label{snvd}
+    For $n \geq 5$, the complex $\Delta(n)$ is minimally 1-decomposable
+\end{theorem}
+
+\begin{proof}
+\iffalse
+We claim that
+\begin{center}
+$\{1,2,n+1\}, \{2,3,n+1\},\dots, \{n-1, n, n+1\}, \{1, n, n+1\}$,\\\vspace{2mm}
+$\{1,2,3\}, \{2,3,4\}, \{3,4,5\}, \dots , \{n -2, n -1, n\}, \{1, n-1, n\}, \{1,2,n\}$
+\end{center}
+is a shelling of $\Delta(n)$.  It is easy to see that the first line is a valid shelling of $\{1,2,n+1\}\cup \{2,3,n+1\}\cup\dots\cup \{n-1, n, n+1\}\cup \{1, n, n+1\}$, which is the cone of $n+1$ over the pure $1$-dimensional complex that is the cycle $C_n$.  
+Each subsequent facet $F_i$ of $\Delta$ is attached to a pair of consecutive edges in $C_n$, so that the intersection $\left(\bigcup_{j=1}^{i-1} F_j\right) \cap F_i$ is pure of codimension one.  
+Thus, $\Delta(n)$ is shellable.
+\fi
+
+To prove that $\Delta(n)$ is not vertex decomposable, we consider two cases corresponding to different types of vertices of $\Delta(n)$: those vertices that are $n+1$ and are not $n+1$.  We will show that no vertex of $\Delta(n)$ is a shedding vertex.
+
+\textbf{Case 1:} $n+1$ is not a shedding vertex.  Deleting $n+1$ results in
+$$
+\{1,2,3\}, \{2,3,4\}, \{3,4,5\}, \dots , \{n -2, n -1, n\}, \{1, n-1, n\}, \{1,2,n\},
+$$
+which is a triangulation of either a M\"obius strip or a cylinder, depending on the parity of $n$.  
+In either case, $\del_{\Delta(n)}(n+1)$ has nontrivial first homology, meaning that it is not shellable (see, e.g., \cite{bjorner}) and hence not vertex decomposable.  
+
+\textbf{Case 2:} $1$ is not a shedding vertex.  
+By construction, $\{2,n\}$ is a facet of $\del_{\Delta(n)}(1)$.  
+Since, for example, $\{n-1,n,n+1\}$ is also a facet of $\del_{\Delta(n)}(1)$, $\del_{\Delta(n)}(1)$ is not pure and hence not vertex decomposable.
+
+Under the action $i \mapsto i+1 \pmod n$, the vertices $1,2,\ldots, n$ of $\Delta$ are all equivalent, and so no vertex of $\Delta(n)$ is a shedding vertex.  
+
+ We now show that $\Delta(n)$ is 1-decomposable.  It is easy to see that $\lk_\Delta(\{1,3\})=\{2\}$, which is vertex decomposable.  
+    
+    Let $\Gamma_0$ be the deletion of $\{1,3\}$ in $\Delta(n)$.  The only facet of $\Delta(n)$ which contains $\{1,3\}$ is $\{1,2,3\}$, and the edges of $\Delta(n)$ containing 2 are in other facets of $\Delta(n)$.  Thus, the complex $\Gamma_0$ has facets precisely the facets of $\Delta(n)$ except for $\{1,2,3\}$, and, in particular, is pure.  
+    
+    Now, 
+    $$
+    \lk_{\Gamma_0}(2)=\{\{1,n\},\{1,n+1\},\{3,n+1\},\{3,4\}\},
+    $$
+    which is a path graph with five vertices that is vertex decomposable.  
+    
+    Let $\Gamma_1$ be the deletion of $2$ in $\Gamma_0$.  This complex has facets precisely the facets of $\Delta(n)$ except for those containing 2, since any edge $\{x,y\}$ in a facet $\{x,y,2\}$ of $\Gamma_0$ is part of another facet of $\Gamma_0$ by the construction of $\Delta(n)$.  
+    In particular, $\Gamma_1$ is pure.  
+    
+    Next,
+    $$
+    \lk_{\Gamma_1}(n+1)=\{\{3,4\},\{4,5\},\ldots,\{n-1,n\},\{n,1\}\}
+    $$
+    is a path graph with $n-1$ vertices which is vertex decomposable.  
+
+    The deletion of $n+1$ in $\Gamma_1$ is the triangulation of a rectangular region; its facets are
+    $$
+    \{3,4,5\}, \dots , \{n -2, n -1, n\}, \{1, n-1, n\},
+    $$
+     which is vertex decomposable.
+    Hence, $\Delta(n)$ is minimally 1-decomposable.  
+\end{proof}
+
+Consequently, $\Delta(n)$ is shellable, and we get an infinite family of 2-dimensional shellable complexes which are not vertex decomposable (a shelling order for $\Delta(n)$ is given by first taking the second row of facets in the definition of $\Delta(n)$ followed by the first).  
+Astute readers will notice that $\Delta(5)$ is the Bj{\"o}rner's example in \cite[Proposition 2.13]{Jonsson_2005}.  
+
+We note that the necessity of taking $n \geq 5$ in the proof of Theorem~\ref{snvd} is due to the fact that $\{2,n\}$ is not a facet of $\del_{\Delta(n)}(1)$ when $n<5$. 
+
+Before we claim a conjecture on $\ind(G_s)$, we prove the following proposition about $k$-decomposability.
+
+\begin{proposition}
+    Let $\Delta$ be a pure $d$-dimensional simplicial complex with $d \geq 1$ that is $d$-decomposable.
+    Then $\Delta$ is also $(d-1)$-decomposable.
+    In particular, there are no minimally $d$-decomposable simplicial complexes.
+\end{proposition}
+
+\begin{proof}
+    Write $\Delta = \gen{F_1,\dots,F_t}$ for some $t \geq 1$ and the facets are ordered in shelling order.
+    We prove this by inducting on $t$.
+    The base case where $t = 1$ is trivially true; then $\Delta$ is a simplex that is 0-decomposable, hence $(d-1)$-decomposable.
+    So suppose that $t \ge 2$, and assume for an induction hypothesis that for any pure $d$-dimensional simplicial complex that is $d$-decomposable with at most $t$ facets, is $(d-1)$-decomposable.
+    Consider $\Delta = \gen{F_1,\dots,F_t,F_{t+1}}$.
+    Let $R_{t+1}$ be the \emph{restriction} of $F_{t+1}$; i.e., $R_{t+1}$ is the minimal non-face of $\gen{F_1,\dots,F_t}$ that is contained in $F_{t+1}$.
+    The face $R_{t+1}$ is known to be a shedding face of $\Delta$.
+    First, suppose that $\dim(R_{t+1}) < d$.
+    Then $\del_{\Delta}(R_{t+1})$ is a $d$-decomposable simplicial complex with fewer facets than $\Delta$.
+    So $\del_{\Delta}(R_{t+1})$ is $(d-1)$-decomposable by induction hypothesis.
+    By the definition of $R_{t+1}$, no face $F_i$ contains $R_{t+1}$ with $i \leq t$.
+    Thus $\lk_{\Delta}(R_{t+1}) = \gen{F_{t+1}\setminus R_{t+1}}$ which is a simplex, a 0-decomposable simplicial complex.
+
+    Now suppose that $\dim(R_{t+1}) = d$.
+    Let $\ell = \max \Set{i}{1 \leq i \leq t, F_i \neq R_i}$.
+    We claim that $R_\ell$ is a shedding face of $\Delta$ with $\del_\Delta(R_\ell)$ and $\lk_\Delta(R_\ell)$ being $(d-1)$-decomposable. \textcolor{red}{JL: Finish the proof}
+\end{proof}
+
+For $s < 4$, $\ind(G_s)$ is 0-decomposable (vertex decomposable), while for $s \ge 4$, $\ind(G_s)$ is not vertex decomposable.  
+We conjecture the following.
+
+\begin{conj}
+    For $s \ge 4$, $\ind(G_s)$ is minimally $\left(\left\lfloor\dfrac{s}{2} \right\rfloor-1\right)$-decomposable.
+\end{conj}
